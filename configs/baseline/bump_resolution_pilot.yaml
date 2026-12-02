@@ -1,0 +1,35 @@
+# Pilot 2: size and parabolicity of relu(mu_E) bumps vs K and resolution.
+# sigma_e = 0.05, 4 to 36 grid points per sigma_e.
+run:
+  output_root: output/scans
+  experiment: bump_resolution_pilot
+  run_id: null
+
+model:
+  J: [[1.0, -4.0], [2.0, -2.0]]
+  u: [10.0, 0.0]
+  tau: [0.01, 0.02]          # Figure 1 canonical tau_i / tau_e = 2
+  sigma_ratio: 1.4142135623730951
+  kernel: periodic           # normalized kernel (legacy K = 100 ~ periodic K = 8100)
+  method: rk4
+  dt: null                   # automatic: dt * |lambda|max <= cfl
+  cfl: 0.5
+
+simulation:
+  sample_interval: 0.0005
+  init_time: 0.3
+  record_time: 0.5
+  seeds: [7, 11, 19]
+
+analysis:
+  timeseries_sites: 4096
+  pr_max_bytes: 4.0e+9
+  profile_frames: 60
+  spectrum_window_samples: 250
+  max_lag_seconds: 0.1
+
+scan:
+  K_values: [10000.0, 100000.0, 1000000.0, 10000000.0]
+  resolution:
+    sigma_e: 0.05
+    N_values: [81, 135, 243, 405, 729]

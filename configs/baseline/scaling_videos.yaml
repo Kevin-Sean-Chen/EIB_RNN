@@ -1,0 +1,30 @@
+# Movies of relu(mu_E) (default) for the scaling report.
+# 1 s of video = frame_interval * fps seconds of simulated time.
+defaults:
+  tau: [0.01, 0.02]
+  kernel: periodic
+  method: rk4
+  cfl: 0.5
+  init_time: 0.3
+  duration: 0.1
+  frame_interval: 0.0002     # 30 fps -> 1 s of video = 6 ms of dynamics
+  fps: 30
+  seed: 7
+  max_pixels: 1024
+
+movies:
+  # K scan at sigma_E = 0.05 (box = 20 sigma_E)
+  - {name: drive_K1e2,  N: 135, sigma_e: 0.05, K: 100.0}
+  - {name: drive_K1e4,  N: 243, sigma_e: 0.05, K: 10000.0}
+  - {name: drive_K1e6,  N: 243, sigma_e: 0.05, K: 1000000.0}
+  # r_E for the same condition as drive_K1e4, for comparison
+  - {name: rate_K1e4,   N: 243, sigma_e: 0.05, K: 10000.0, quantity: rate}
+  # many bumps: box = 100 sigma_E, 12 grid points per sigma_E
+  # full resolution, sqrt colour scale so that small/young bumps are visible
+  - {name: drive_many_K1e5, N: 1215, sigma_e: 0.0098765, K: 100000.0, max_pixels: 1300, gamma: 0.5}
+  - {name: drive_many_K1e6, N: 1215, sigma_e: 0.0098765, K: 1000000.0, max_pixels: 1300, gamma: 0.5}
+  # numerics of the original code (legacy kernel, forward Euler, dt = 1e-4, K = 100)
+  # vs the corrected model at the equivalent normalized K = 8100
+  - {name: legacy_euler_K100, N: 31, sigma_e: 0.05, K: 100.0, kernel: legacy, method: euler,
+     dt: 0.0001, frame_interval: 0.0002}
+  - {name: corrected_K8100_N31, N: 31, sigma_e: 0.05, K: 8100.0, frame_interval: 0.0002}

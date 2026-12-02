@@ -1,0 +1,35 @@
+# Many-bump limit: sigma_E -> 0 at fixed grid points per sigma_E (box = N / grid_per_sigma
+# sigma_E). Bumps of relu(mu_E) are parabolic at these K (bump_resolution_pilot).
+run:
+  output_root: output/scans
+  experiment: many_bumps
+  run_id: null
+
+model:
+  J: [[1.0, -4.0], [2.0, -2.0]]
+  u: [10.0, 0.0]
+  tau: [0.01, 0.02]
+  sigma_ratio: 1.4142135623730951
+  kernel: periodic
+  method: rk4
+  dt: null
+  cfl: 0.5
+
+simulation:
+  sample_interval: 0.0005
+  init_time: 0.3
+  record_time: 0.3
+  seeds: [7, 11, 19]
+
+analysis:
+  timeseries_sites: 4096
+  pr_max_bytes: 8.0e+9
+  profile_frames: 60
+  spectrum_window_samples: 200
+  max_lag_seconds: 0.1
+
+scan:
+  K_values: [100000.0, 1000000.0]
+  many_bumps:
+    grid_per_sigma: 20.25        # = 0.05 x 405, matches the N = 405 pilot grid
+    N_values: [405, 825, 1617, 3125]   # box = 20, 41, 80, 154 sigma_E
